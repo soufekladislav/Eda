@@ -1,0 +1,8 @@
+/* Fresh Feedback v1.0.0 */
+.fresh-feedback dialog{width:min(420px,calc(100vw - 32px));max-height:90dvh;overflow:auto;border:1px solid #dfe6d7;border-radius:14px;padding:20px;background:var(--surface,#fff);color:var(--text,#1b2019);font:inherit}
+.fresh-feedback dialog::backdrop{background:#17251a88}
+.fresh-feedback-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.fresh-feedback label{display:block;margin:10px 0}
+.fresh-feedback textarea,.fresh-feedback select{display:block;width:100%;font:inherit;margin-top:6px;box-sizing:border-box}
+.fresh-feedback textarea{min-height:110px;resize:vertical}
+@media(max-width:600px){.fresh-feedback textarea,.fresh-feedback select{font-size:16px}}
