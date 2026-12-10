@@ -38,6 +38,7 @@
     </details>
     {% endif %}
     <nav>
+      <a href="/feedback">Zpětná vazba</a>
       <a class="{{ 'active' if request.endpoint == 'web.dashboard' else '' }}" href="{{ url_for('web.dashboard') }}">Přehled</a>
       <a class="{{ 'active' if request.endpoint in ['web.chat','web.chat_new','web.chat_attachment'] else '' }}" href="{{ url_for('web.chat') }}">Chat s Edou</a>
       <a class="{{ 'active' if request.endpoint == 'web.planner' else '' }}" href="{{ url_for('web.planner') }}">Plánovač</a>
