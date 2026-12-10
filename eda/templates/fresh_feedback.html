@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zpětná vazba</title>
+<link rel="stylesheet" href="/static/fresh-feedback.css"><link rel="stylesheet" href="/static/fresh-feedback-page.css">
+<script defer src="/static/fresh-feedback.js"></script></head>
+<body><main class="feedback-workspace"><a href="{{ feedback_back }}">← Zpět do aplikace</a><h1>Zpětná vazba</h1>
+<p>Podněty spravuje Karel. Zde je pouze náhled {% if feedback_admin %}podnětů této aplikace{% else %}tvých podnětů{% endif %}.</p>
+<div class="fresh-feedback" data-fresh-feedback data-csrf="{{ feedback_csrf }}">
+<button type="button" class="feedback-button" data-feedback-open>+ Zpětná vazba</button>
+<dialog><form action="{{ feedback_path }}/submit" method="post"><div class="fresh-feedback-title"><strong>Zpětná vazba</strong><button type="button" data-feedback-close aria-label="Zavřít">×</button></div>
+<label>Typ<select name="category"><option value="bug">Chyba</option><option value="idea">Nápad / zlepšení</option><option value="other">Ostatní</option></select></label>
+<label>Poznámka<textarea name="message" minlength="5" maxlength="3000" required></textarea></label>
+<button type="submit" class="feedback-button">Odeslat</button><p role="status" aria-live="polite"></p></form></dialog></div>
+<p><a href="{{ feedback_path }}">Obnovit seznam</a></p>
+{% if unavailable %}<p role="alert">Karel je nedostupný. Aktuální seznam nelze ověřit.</p>{% else %}
+{% for row in rows %}<article><strong>{{ {'bug':'Chyba','idea':'Nápad','other':'Ostatní'}.get(row.category,row.category) }} · {{ 'Nové' if row.status=='new' else 'Vyřešeno' if row.status=='resolved' else row.status }}</strong><p class="feedback-meta">{{ row.display_name or row.user_id }} · {{ row.created_at }}</p><p class="feedback-note">{{ row.message }}</p></article>{% else %}<p>Zatím žádné podněty.</p>{% endfor %}
+{% if has_more %}<a href="{{ feedback_path }}?after_id={{ next_after_id }}">Další záznamy</a>{% endif %}{% endif %}
+</main></body></html>
