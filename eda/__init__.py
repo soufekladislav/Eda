@@ -160,4 +160,7 @@ def create_app():
             "eda_notification_count": len(items) + len(links) + len(shop_alerts),
         }
 
+    from .fresh_feedback import register_flask
+    from flask_login import current_user
+    register_flask(app,'eda',lambda: {'id':current_user.id,'name':current_user.display_name,'admin':current_user.is_admin} if current_user.is_authenticated and current_user.is_active else None,csrf_kind='wtf')
     return app
