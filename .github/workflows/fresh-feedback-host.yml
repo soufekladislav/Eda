@@ -1,0 +1,19 @@
+name: Fresh Feedback host contract
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  feedback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Flask
+      - run: python -m py_compile eda/fresh_feedback.py eda/__init__.py
+      - run: python tests/test_fresh_feedback_host.py
+      - run: node --check eda/static/fresh-feedback.js
